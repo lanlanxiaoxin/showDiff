@@ -1,53 +1,86 @@
 # showDiff
 
-语义增强文件对比桌面应用。以行级传统 diff 为底座，仅对用户手动触发的差异块调用可配置 AI 进行语义解读，支持可追问的气泡与侧边对话。
+<p align="center">
+  <a href="https://github.com/lanlanxiaoxin/showDiff/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache License 2.0">
+  </a>
+  <a href="https://github.com/lanlanxiaoxin/showDiff">
+    <img src="https://img.shields.io/github/v/release/lanlanxiaoxin/showDiff?label=version" alt="Release">
+  </a>
+</p>
 
-## 功能
+<p align="center">
+  English · <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-- 双文件行级对比（分屏 / 内联）
-- 差异块手动 AI 语义分析（流式输出）
-- Hunk 级 scoped 追问对话
-- 可配置 AI Provider（OpenAI、DeepSeek、通义千问、Anthropic、Ollama 等）
-- API Key 系统密钥链存储
-- 多文件类型路由（代码 / 文本 / 结构化 / 二进制）
-- 目录对比扫描（Phase 2 预留）
+**showDiff** is a desktop file comparison app with optional AI-powered semantic explanations. It builds on traditional line-level diff and only sends **manually triggered** change blocks to a configurable AI provider—never identical lines.
 
-## 开发
+## Features
 
-### 前置要求
+- Side-by-side and inline line-level diff (Monaco Editor)
+- Manual, per-hunk AI semantic analysis with streaming output
+- Scoped follow-up chat per diff hunk (bubble + side panel)
+- Configurable AI providers: OpenAI-compatible APIs, Anthropic, Ollama, DeepSeek, Qwen (Tongyi), and more
+- API keys stored in the OS credential store (keyring)
+- File-type routing (code / text / structured / binary)
+- Directory scan comparison (Phase 2, planned)
 
-- Node.js 18+
-- Rust 1.70+
-- Windows: WebView2
+## Tech stack
 
-### 启动
+| Layer | Stack |
+|-------|--------|
+| Desktop shell | [Tauri](https://tauri.app/) 2 |
+| UI | React 19, TypeScript, Tailwind CSS, Monaco Editor |
+| Backend | Rust workspace (`diff-core`, `context-builder`, `ai-bridge`, `src-tauri`) |
+
+## Prerequisites
+
+- **Node.js** 18+
+- **Rust** 1.70+
+- **Windows**: [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) runtime
+
+## Getting started
 
 ```bash
+git clone https://github.com/lanlanxiaoxin/showDiff.git
+cd showDiff
 npm install
 npm run tauri dev
 ```
 
-### 构建
+## Build
 
 ```bash
 npm run tauri build
 ```
 
-## 架构
+Installers are produced under `src-tauri/target/release/bundle/`.
+
+## Usage
+
+1. Pick left and right files, then click **Compare**.
+2. In the diff hunk list, click **Analyze** on a block you care about.
+3. Read the summary bubble; ask follow-up questions in the side panel.
+4. Open **Settings** to choose provider, model, and API key. For cloud providers, confirm the privacy notice.
+
+AI is **not** called for equal (unchanged) regions.
+
+## Architecture
 
 ```
-crates/diff-core       # 行级 diff、hunk 模型
-crates/context-builder # Prompt 组装、文件类型路由
-crates/ai-bridge       # AI Provider HTTP 流式
-src-tauri              # Tauri IPC、设置持久化
-src/                   # React + Monaco UI
+crates/diff-core         # Line-level diff, hunk model
+crates/context-builder   # Prompt assembly, file-type routing
+crates/ai-bridge         # AI provider HTTP streaming
+src-tauri                # Tauri IPC, settings persistence, keyring
+src/                     # React + Monaco UI
 ```
 
-## 使用说明
+## Repository
 
-1. 选择左右文件，点击「开始对比」
-2. 在底部差异块列表点击「分析」
-3. 阅读气泡摘要，在右侧面板追问
-4. 在「设置」中配置 AI Provider；云端需勾选隐私确认
+https://github.com/lanlanxiaoxin/showDiff
 
-相同行区域不会调用 AI。
+## License
+
+Copyright © showDiff contributors.
+
+Licensed under the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0). See [LICENSE](LICENSE) for the full text.
