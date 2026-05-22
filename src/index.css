@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family:
+    "Segoe UI Variable",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 14px;
+
+  --surface-0: #09090b;
+  --surface-1: #111113;
+  --surface-2: #18181b;
+  --surface-3: #27272a;
+  --border: #3f3f46;
+  --border-subtle: #27272a;
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+  --text-subtle: #71717a;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #eab308;
+  --diff-add: rgba(34, 197, 94, 0.12);
+  --diff-del: rgba(239, 68, 68, 0.12);
+  --diff-mod: rgba(234, 179, 8, 0.1);
+}
+
+body {
+  margin: 0;
+  background: var(--surface-0);
+  color: var(--text);
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors;
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)];
+    @apply disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-[var(--text-muted)] hover:bg-[var(--surface-3)] hover:text-[var(--text)];
+  }
+  .btn-secondary {
+    @apply btn bg-[var(--surface-3)] text-[var(--text)] hover:bg-[#3f3f46];
+  }
+  .btn-primary {
+    @apply btn bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)];
+  }
+  .btn-danger {
+    @apply btn bg-[var(--danger)]/15 text-[#fca5a5] hover:bg-[var(--danger)]/25;
+  }
+  .panel {
+    @apply border border-[var(--border-subtle)] bg-[var(--surface-1)];
+  }
+  .kbd {
+    @apply rounded border border-[var(--border)] bg-[var(--surface-2)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-subtle)];
+  }
+}
+
+.monaco-editor .margin {
+  background: var(--surface-1) !important;
+}
