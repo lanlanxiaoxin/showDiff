@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/diff-core",
+    "crates/context-builder",
+    "crates/ai-bridge",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
